@@ -1,1 +1,3 @@
-Welcome to the SpiffWorkflow wiki!
+Spiff Workflow is a powerful workflow engine implemented in pure Python. It was designed to provide a clean API, and tries to be very easy to use.
+
+You can find a list of supported workflow patterns in the "README":http://github.com/knipknap/SpiffWorkflow/blob/master/README file included with the package.
