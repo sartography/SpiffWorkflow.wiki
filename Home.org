@@ -17,7 +17,10 @@ The process of using Spiff Workflow involves the following steps:
 
 #+BEGIN_EXAMPLE
 spec = WorkflowSpec()
-wf = Workflow()
+# (Add tasks to the spec here.)
+
+wf = Workflow(spec)
+wf.complete_task_from_id(...)
 #+END_EXAMPLE
 
 In order to understand how to handle a running workflow consider the following process:
