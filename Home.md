@@ -34,7 +34,7 @@ In order to understand how to handle a running workflow consider the following p
 
 ```
 Choose product -> Choose amount -> Produce product A
-                              `--> Product product B
+                              `--> Produce product B
 ```
 
 As you can see, in this case the process resembles a simple tree. _Choose product_, _Choose amount_, _Produce product A_, and _Produce product B_ are all specific kinds of _task specifications_, and the whole process is a _workflow specification_.
