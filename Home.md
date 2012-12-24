@@ -124,10 +124,10 @@ The order of these state transitions is violated only in one case: A _Trigger_ t
 
 ## Associating data with a workflow
  
-The difference between _specification objects_ and _derivation tree objects_ is also important when choosing how to store data in a workflow. Spiff Workflow supports storing data in two ways, both of which are not to be confused with their Python equivalents.
+The difference between _specification objects_ and _derivation tree objects_ is also important when choosing how to store data in a workflow. Spiff Workflow supports storing data in two ways:
 
-- __Properties__ are stored in the TaskSpec object. In other words, if a task causes a property to change, that change is reflected to all other instances in the derivation tree that use the TaskSpec object.
-- __Attributes__ are local to the Task object, but are carried along to the children of each Task object in the derivation tree.
+- __Task spec data__ is stored in the TaskSpec object. In other words, if a task causes a task spec data value to change, that change is reflected to all other instances in the derivation tree that use the TaskSpec object.
+- __Task data__ is local to the Task object, but is carried along to the children of each Task object in the derivation tree.
 
 # Developer's details
 
@@ -138,9 +138,6 @@ Think of a derivation tree as tree of execution paths (some, but not all, of whi
 
 You can serialize/deserialize specs and open standards like OpenWFE are supported (and others can be coded in easily). You can also serialize/deserialize a running workflow (it will pull in its spec as
 well).
-
-Another important distinction is between properties and attributes. Properties belong to TaskSpecs. They are static at run-time and belong to the design of the workflow. Attributes are dynamic and assigned to
-Tasks (nodes in the execution path).
 
 There's a decent eventing model that allows you to tie in to and receive events (for each task, you can get event notifications from its TaskSpec). The events correspond with how the processing is going in the derivation tree, not necessarily how the workflow as a whole is moving. See [TaskSpec.py](https://github.com/knipknap/SpiffWorkflow/blob/master/SpiffWorkflow/specs/TaskSpec.py) for docs on events.
 
